@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Meridian 1.6.5 calendar and task planner guide, navigation, code snippets, and Ubuntu dependencies.">
+<title>Meridian 1.6.5 — User and Code Guide</title>
+<style>
+:root{color-scheme:dark;--bg:#070b28;--panel:#0d1649;--panel2:#111d5b;--ink:#ecf1ff;--muted:#bac7e4;--teal:#00b8b5;--teal2:#087e91;--line:#dae5ff;--gold:#ffe66d;--code:#05091e;--link:#73edee;--shadow:0 12px 34px #0006}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background-color:var(--bg);background-image:radial-gradient(#102f83 1px,transparent 1px);background-size:9px 9px;color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--link);text-underline-offset:3px}a:hover{color:#fff}header{position:sticky;top:0;z-index:5;padding:13px clamp(14px,3vw,36px);background:var(--teal);color:#071338;border-bottom:3px solid #d9faff;box-shadow:var(--shadow)}.topline{max-width:1380px;margin:auto;border:2px solid #071338;padding:13px 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;font:700 15px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace}.topline span:last-child{font-weight:500}nav{max-width:1380px;margin:14px auto 0;display:flex;flex-wrap:wrap;gap:8px}nav a{color:#071338;background:#d5ffff;border:1px solid #071338;padding:6px 10px;text-decoration:none;font:700 13px ui-monospace,monospace}nav a:hover{background:#fff;color:#071338}.layout{width:min(1380px,96%);margin:26px auto;display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:22px;align-items:start}.content{min-width:0}.side{position:sticky;top:128px;background:#07133d;border:1px solid var(--line);padding:16px;box-shadow:var(--shadow)}.side h2{margin:0 0 8px;color:var(--gold);font:700 14px ui-monospace,monospace}.side a{display:block;padding:5px 0;font-size:13px;text-decoration:none}.hero,.card{background:var(--panel);border:1px solid var(--line);box-shadow:var(--shadow);margin-bottom:18px;padding:clamp(18px,3vw,30px)}.hero{border-top:5px solid var(--teal)}h1,h2,h3{line-height:1.25}h1{font-size:clamp(29px,5vw,44px);margin:0 0 8px;color:#fff}.hero p{max-width:850px}.eyebrow{font:700 12px ui-monospace,monospace;letter-spacing:.1em;color:var(--gold);text-transform:uppercase}h2{margin:0 0 14px;color:var(--gold);font-size:24px}h3{margin:23px 0 8px;color:#8ff8f3;font-size:18px}p,li{color:var(--muted)}strong{color:var(--ink)}code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:#a7ffec}pre{overflow:auto;background:var(--code);border:1px solid #52679c;border-left:4px solid var(--teal);padding:15px;color:#eaf1ff;line-height:1.5;font-size:13px}pre code{color:inherit}.callout{border-left:4px solid var(--gold);background:#121a45;padding:12px 16px;color:var(--muted)}table{width:100%;border-collapse:collapse;display:block;overflow-x:auto}th,td{text-align:left;vertical-align:top;padding:9px 11px;border:1px solid #a9bee5;min-width:120px}th{background:#082b78;color:#fff}td{color:var(--muted)}.shortcuts td:first-child{white-space:nowrap;font-family:ui-monospace,monospace;color:#fff}.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.mini{border:1px solid #8097ca;background:var(--panel2);padding:14px}.mini h3{margin:0 0 8px}.deps td:first-child{white-space:nowrap;color:#fff;font-family:ui-monospace,monospace}.footer{max-width:1380px;width:96%;margin:24px auto 0;background:#bfc4cb;color:#101728;padding:12px 18px;font:13px ui-monospace,monospace}.footer a{color:#063674}section{scroll-margin-top:135px}.small{font-size:13px;color:#9db0d7}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.side{position:static;order:-1}.side div{display:flex;flex-wrap:wrap;gap:4px 14px}.side a{padding:3px 0}.grid2{grid-template-columns:1fr}}@media(max-width:560px){.topline{align-items:flex-start;flex-direction:column}.layout{width:94%;margin:14px auto}.hero,.card{padding:16px}body{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="topline"><span>MERIDIAN 1.6.5 · CALENDAR &amp; TASKS</span><span>Teo Espero · Ubuntu terminal planner</span></div>
+  <nav aria-label="Guide sections">
+    <a href="#start">Start</a><a href="#navigation">Navigation</a><a href="#entries">Entries</a><a href="#search">Search &amp; feeds</a><a href="#notifications">Notifications</a><a href="#storage">Storage</a><a href="#code">Code</a><a href="#dependencies">Dependencies</a><a href="#history">History</a>
+  </nav>
+</header>
+<div class="layout">
+<main class="content">
+<section class="hero" id="start">
+  <div class="eyebrow">User and code guide · December 4, 2026</div>
+  <h1>Meridian 1.6.5</h1>
+  <p>A keyboard-driven calendar and task planner for Ubuntu. Meridian puts a monthly or weekly calendar, an agenda, and entry details into a boxed terminal interface inspired by classic Novell NetWare screens. Its calendar weeks begin on Sunday.</p>
+  <p class="callout"><strong>How it is built:</strong> Meridian is a Bash launcher with an embedded Python application. It is not pure Bash. Python provides the terminal UI, calendar handling, encryption, and feed parsing.</p>
+  <p><strong>Author:</strong> Teo Espero</p>
+</section>
+<section class="card" id="start-commands">
+  <h2>Start Meridian</h2>
+  <p>Run the script from a terminal. On first launch, Meridian checks its dependencies, creates user-level systemd timers, and asks you to create a password for the calendar.</p>
+<pre><code>bash meridian.sh</code></pre>
+  <p>Handy command-line actions:</p>
+<pre><code>bash meridian.sh setup
+bash meridian.sh test-notification
+bash meridian.sh lock
+bash meridian.sh backup "$HOME/meridian-backup.zip"
+bash meridian.sh restore "$HOME/meridian-backup.zip"</code></pre>
+  <p><code>setup</code> checks dependencies and installs the timers. <code>test-notification</code> sends a sample desktop alert. <code>lock</code> removes the session's cached encryption key. Backup copies the encrypted vault. Restore loads it into an empty Meridian data folder and asks for the existing calendar password.</p>
+</section>
+<section class="card" id="navigation">
+  <h2>Move around the interface</h2>
+  <p>The resizable interface contains a calendar grid and stacked agenda/details panels. Press <strong>Tab</strong> to change which panel has focus. In the Calendar panel, up/down arrows move the date by a week. In the Agenda or Details panel, up/down selects another entry for that day. Left/right continues to change dates. Keys below are typed without holding Shift.</p>
+  <table class="shortcuts"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>
+  <tr><td>Arrow keys</td><td>In Calendar, move the date by one day horizontally or one week vertically. In Agenda/Details, up/down selects another entry; left/right changes date.</td></tr>
+  <tr><td><code>v</code></td><td>Switch between month and week views.</td></tr>
+  <tr><td><code>[</code> / <code>]</code></td><td>Move to the previous or next month in month view, or previous or next week in week view.</td></tr>
+  <tr><td>Page Up / Page Down</td><td>Move to the previous or next month in either view.</td></tr>
+  <tr><td><code>t</code></td><td>Jump to today.</td></tr>
+  <tr><td><code>j</code> / <code>k</code></td><td>Move through entries in the selected date's agenda.</td></tr>
+  <tr><td><code>/</code></td><td>Open event and task search.</td></tr>
+  <tr><td><code>?</code></td><td>Open the shortcut guide.</td></tr>
+  <tr><td><code>q</code></td><td>Quit Meridian.</td></tr>
+  </tbody></table>
+  <p>In an entry form, use <strong>Tab</strong> to move between fields, arrow keys to change selector values, <strong>F2</strong> to add a line in Details, and <strong>Enter</strong> or <strong>F10</strong> to save. Dates and times accept <code>MM-DD-YYYY H:MM AM/PM</code>, for example <code>12-08-2026 6:00 PM</code>.</p>
+</section>
+<section class="card" id="entries">
+  <h2>Work with events and tasks</h2>
+  <table class="shortcuts"><thead><tr><th>Key</th><th>Action</th></tr></thead><tbody>
+  <tr><td><code>a</code></td><td>Add an entry; choose Event or Task with the Type selector.</td></tr>
+  <tr><td><code>e</code></td><td>Edit an entry. A recurring entry offers one occurrence or the entire series.</td></tr>
+  <tr><td><code>d</code></td><td>Delete an entry. A recurring entry offers skipping one occurrence or deleting the series.</td></tr>
+  <tr><td>Enter</td><td>View all entry details in a single window.</td></tr>
+  <tr><td><code>x</code></td><td>Mark a task done or reopen it.</td></tr>
+  <tr><td><code>c</code></td><td>Add, toggle, or remove checklist items on a local task.</td></tr>
+  <tr><td><code>r</code></td><td>Set reminders for a local entry.</td></tr>
+  <tr><td><code>m</code></td><td>Open a Gmail draft containing the selected entry's information.</td></tr>
+  </tbody></table>
+  <p>Entries can have a title, details, start and end time, priority, tags, and recurrence. The Repeat selector offers Daily, Weekly, Every two weeks, Monthly, and Annual, followed by an end date. Daily, Weekly, and Every two weeks show a <strong>Days</strong> field. Enter comma-separated weekdays such as <code>Mon, Wed, Fri</code>; full names such as <code>Monday</code> also work. Daily starts with all seven days selected. Weekly and Every two weeks start with the entry date’s weekday selected. The chosen days recur through the end date, with Every two weeks using alternating weeks. If the start date is not selected, the first occurrence is the next selected weekday on or after it. Monthly and Annual entries use the start day of the month, clamped to the month’s last day when needed. Priority choices are Low, Normal, High, and Urgent, with color coding. Default alerts are one day, two hours, and ten minutes before the entry. You can turn alerts off or use a custom list such as <code>2h, 15m</code>.</p>
+  <h3>Quick add</h3>
+  <p>Press <code>n</code> and enter a line like this. Meridian opens the regular form with the parsed values so you can review them before saving.</p>
+<pre><code>task Review packet tomorrow 3 PM #work</code></pre>
+</section>
+<section class="card" id="search">
+  <h2>Search, plan, and manage feeds</h2>
+  <div class="grid2">
+    <div class="mini"><h3>Search · <code>/</code></h3><p>Set keywords, title, date range, and other search parameters. Results appear in a grid. Select a result to jump to its date and highlight it.</p></div>
+    <div class="mini"><h3>Upcoming · <code>u</code></h3><p>Shows unfinished overdue tasks and entries scheduled within the next seven days.</p></div>
+    <div class="mini"><h3>Filters · <code>g</code></h3><p>Show events or tasks, filter by tag, and hide calendar sources. Filters are kept for the current session.</p></div>
+    <div class="mini"><h3>Find free time · <code>l</code></h3><p>Find an open slot of the chosen length between 9 AM and 5 PM on selected dates. Pick a result to begin creating an event there.</p></div>
+    <div class="mini"><h3>Calendar feeds · <code>f</code></h3><p>Add, refresh, or remove Outlook and Canvas iCalendar (<code>.ics</code>) feed URLs. In Add Calendar, choose Outlook or Canvas, Tab to Feed URL, and paste the copied link with your terminal Paste shortcut (commonly Ctrl+Shift+V). Feed entries and U.S. holidays are read-only in Meridian.</p></div>
+    <div class="mini"><h3>Gmail draft · <code>m</code></h3><p>Enter one recipient and Meridian opens a draft in your browser with the entry title and details. Review and send it from Gmail.</p></div>
+  </div>
+  <p class="callout">Subscriptions import calendar items for viewing and reminders. Meridian does not write changes back to Outlook or Canvas. Keep subscription URLs private because some providers treat them like passwords.</p>
+</section>
+<section class="card" id="notifications">
+  <h2>Notifications</h2>
+  <p>Meridian uses Ubuntu's <code>notify-send</code> command for desktop alerts. Its systemd user timer checks reminders every minute, while a second timer refreshes subscribed calendars every 15 minutes. Closing the calendar window does not stop these timers while you remain logged into Ubuntu.</p>
+  <p>The background process can read the encrypted events only after you unlock Meridian and cache its key for the current session. After signing out or restarting, open the calendar and unlock it again before reminders resume. The computer must be awake and desktop notifications enabled.</p>
+</section>
+<section class="card" id="storage">
+  <h2>Encrypted storage, backup, and logs</h2>
+  <p>Default data folder:</p><pre><code>~/.local/share/meridian/</code></pre>
+  <p>If <code>XDG_DATA_HOME</code> is set, Meridian uses <code>$XDG_DATA_HOME/meridian/</code>. The folder contains the encrypted calendar vault (<code>calendar.csv.enc</code>), password salt, lock files, setup state, and daily troubleshooting logs. Logs older than 30 days are removed.</p>
+  <p>Meridian builds CSV tables in memory, puts them in a ZIP container, then encrypts the result with AES-GCM. The encrypted item table includes a <code>repeat_days</code> column to save the selected weekdays. The password is passed through scrypt to derive the key. Each save uses a fresh random nonce. The salt is stored beside the encrypted vault; it is not a secret. Keep both the password and backups safe.</p>
+  <p>Backup archives include the encrypted vault and salt. Restore requires the same password and an empty Meridian data folder. The archive itself is not encrypted a second time; the vault inside it remains encrypted.</p>
+</section>
+<section class="card" id="code">
+  <h2>How the important code works</h2>
+  <h3>One file, Bash launcher and embedded Python</h3>
+<pre><code>exec "${MERIDIAN_PYTHON:-python3}" /dev/fd/3 "$@" 3&lt;&lt;'PY'
+import argparse
+import curses as c
+import csv
+# The Python application continues here.
+PY</code></pre>
+  <p>The Bash wrapper provides a simple command to run the app; Python handles the terminal interface and data operations.</p>
+  <h3>Password-based key and encrypted CSV vault</h3>
+<pre><code>nonce = os.urandom(12)
+write_private(
+    VAULT,
+    VAULT_HEADER + nonce + self.cipher.encrypt(
+        nonce, output.getvalue(), VAULT_HEADER
+    ),
+)</code></pre>
+  <p>The app first packages its CSV tables in memory. AES-GCM then encrypts and authenticates those bytes. If the password is wrong or the encrypted file was changed, decryption fails its authentication check.</p>
+  <p>The password-to-key step uses Python's <code>hashlib.scrypt</code> with the random salt saved beside the vault:</p>
+<pre><code>return hashlib.scrypt(
+    password.encode(), salt=salt,
+    n=2**17, r=8, p=1,
+    maxmem=192*1024*1024, dklen=32,
+)</code></pre>
+  <h3>Weekday-based recurrence</h3>
+  <p>The Repeat field selects the cadence. For Daily, Weekly, and Every two weeks, <code>parse_repeat_days()</code> normalizes the selected weekday names and the date generator uses those weekdays to create occurrences.</p>
+<pre><code>weekday_repeat = frequency in ("Daily", "Weekly", "Every two weeks")
+selected_days = set(parse_repeat_days(repeat_days)) if weekday_repeat else set()
+on_selected_day = (
+    not weekday_repeat or day.weekday() in selected_days
+    and (frequency != "Every two weeks" or weeks_from_start % 2 == 0)
+)
+if on_selected_day:
+    result.append(day)</code></pre>
+  <h3>Pasting a calendar feed URL</h3>
+  <p>The feed dialog temporarily enables terminal bracketed-paste mode. Meridian removes the terminal markers and inserts the pasted URL into the focused field, up to 4,096 characters. The dialog turns bracketed-paste mode off when it closes.</p>
+<pre><code>sys.stdout.write("\x1b[?2004h")  # Enable bracketed paste while open.
+...
+pasted = read_bracketed_paste(window)
+if pasted is not None and focus:
+    fields[focus-1] = (fields[focus-1]+pasted)[:4096]</code></pre>
+  <h3>Reminder timer and desktop alert</h3>
+<pre><code>[Timer]
+OnActiveSec=5s
+OnUnitInactiveSec=1min
+AccuracySec=1s</code></pre>
+<pre><code>subprocess.run([
+    "notify-send", "-a", "Meridian",
+    "--", title, escape(body),
+], check=False, timeout=10)</code></pre>
+  <p>A sent-reminder record stops the same alert from repeating each time the timer checks.</p>
+  <h3>Calendar subscriptions</h3>
+  <p>The installer uses <code>icalendar</code> to read iCalendar files and <code>recurring-ical-events</code> to expand repeated items. The feed refresh timer runs every 15 minutes.</p>
+</section>
+<section class="card" id="dependencies">
+  <h2>Dependencies and links</h2>
+  <p>Most requirements are checked and installed automatically on Ubuntu. The first setup needs an internet connection to download missing Python packages. Version ranges below reflect Meridian 1.6.5's installer.</p>
+  <table class="deps"><thead><tr><th>Dependency</th><th>Purpose</th><th>Documentation or package</th></tr></thead><tbody>
+    <tr><td>Bash</td><td>Launches the single-file app.</td><td><a href="https://www.gnu.org/software/bash/manual/bash.html">GNU Bash manual</a></td></tr>
+    <tr><td>Python 3</td><td>Terminal interface, calendar files, dates, and integrations.</td><td><a href="https://docs.python.org/3/">Python documentation</a></td></tr>
+    <tr><td><code>python3-venv</code></td><td>Creates an isolated environment if venv support is missing.</td><td><a href="https://packages.ubuntu.com/search?keywords=python3-venv">Ubuntu package</a></td></tr>
+    <tr><td><code>cryptography &gt;=43</code></td><td>AES-GCM encrypted vault.</td><td><a href="https://cryptography.io/en/latest/hazmat/primitives/aead/">AES-GCM docs</a> · <a href="https://pypi.org/project/cryptography/">PyPI</a></td></tr>
+    <tr><td><code>icalendar &gt;=6,&lt;8</code></td><td>Reads iCalendar feeds.</td><td><a href="https://icalendar.readthedocs.io/en/latest/">Docs</a> · <a href="https://pypi.org/project/icalendar/">PyPI</a></td></tr>
+    <tr><td><code>recurring-ical-events &gt;=3,&lt;4</code></td><td>Expands recurring items in calendar feeds.</td><td><a href="https://pypi.org/project/recurring-ical-events/">PyPI</a></td></tr>
+    <tr><td><code>libnotify-bin</code></td><td>Provides <code>notify-send</code> for desktop alerts.</td><td><a href="https://packages.ubuntu.com/libnotify-bin">Ubuntu package</a> · <a href="https://manpages.ubuntu.com/manpages/noble/man1/notify-send.1.html">notify-send manual</a></td></tr>
+    <tr><td>systemd user services</td><td>Runs background reminders and feed refresh timers.</td><td><a href="https://freedesktop.org/software/systemd/man/latest/systemd.timer.html">systemd timer manual</a></td></tr>
+    <tr><td><code>xdg-utils</code></td><td>Provides <code>xdg-open</code> to open Gmail drafts.</td><td><a href="https://packages.ubuntu.com/search?keywords=xdg-utils">Ubuntu package</a></td></tr>
+    <tr><td><code>sqlcipher3-binary &gt;=0.5,&lt;1</code></td><td>Optional support for migrating a legacy encrypted SQLite vault.</td><td><a href="https://pypi.org/project/sqlcipher3-binary/">PyPI</a></td></tr>
+  </tbody></table>
+  <p><code>xdg-open</code> is used for Gmail but is not included in Meridian's automatic dependency check. If missing, install it with <code>sudo apt install xdg-utils</code>. SQLCipher is only needed to migrate an older encrypted SQLite calendar; current data uses encrypted CSV.</p>
+</section>
+<section class="card" id="history">
+  <h2>Revision history</h2>
+  <table><thead><tr><th>Version</th><th>Changes</th></tr></thead><tbody>
+    <tr><td>1.6.5</td><td>Accept pasted calendar feed URLs in the Outlook/Canvas subscription dialog.</td></tr>
+    <tr><td>1.6.4</td><td>Add recurrence choices and selected weekdays for daily and weekly patterns.</td></tr>
+    <tr><td>1.6.3</td><td>Use up/down arrows to change entries while Agenda or Details has focus.</td></tr>
+    <tr><td>1.6.2</td><td>Start calendar weeks on Sunday.</td></tr>
+    <tr><td>1.6.1</td><td>Use one teal shade throughout the framed header.</td></tr>
+    <tr><td>1.6.0</td><td>Add planning tools, entry actions, Gmail drafts, and encrypted backup/restore.</td></tr>
+    <tr><td>1.5.4</td><td>Enlarge the framed console header.</td></tr>
+    <tr><td>1.5.3</td><td>Enlarge the calendar and stack the feed and details panels.</td></tr>
+    <tr><td>1.5.2</td><td>Add an inset header, equal-size main panels, and Tab navigation.</td></tr>
+    <tr><td>1.5.1</td><td>Add entry grids, scrolling day cells, and panel padding.</td></tr>
+    <tr><td>1.5.0</td><td>Add the unified entry form and refine the console style.</td></tr>
+    <tr><td>1.4.5</td><td>Expand calendar panels to 98 percent of the usable terminal area.</td></tr>
+    <tr><td>1.4.4</td><td>Scale calendar and grid panels to 90 percent of the terminal.</td></tr>
+    <tr><td>1.4.3</td><td>Center the console panels and restyle the background and bars.</td></tr>
+    <tr><td>1.4.2</td><td>Display search results in a five-column grid.</td></tr>
+    <tr><td>1.4.1</td><td>Add the Outlook and Canvas calendar feed dialog.</td></tr>
+    <tr><td>1.4.0</td><td>Add the teal header and footer, entry tags, and calendar search.</td></tr>
+    <tr><td>1.3.1</td><td>Accept month-day-year dates and AM/PM times.</td></tr>
+    <tr><td>1.3.0</td><td>Add the bordered calendar, recurring entries, and responsive startup.</td></tr>
+    <tr><td>1.2.0</td><td>Store calendar data in encrypted CSV files.</td></tr>
+    <tr><td>1.1.0</td><td>Encrypt local calendar data and require a password.</td></tr>
+    <tr><td>1.0.1</td><td>Install missing dependencies on first launch.</td></tr>
+    <tr><td>1.0.0</td><td>Initial release with calendar, tasks, feeds, and desktop alerts.</td></tr>
+  </tbody></table>
+  <p><strong>Authorship:</strong> Teo Espero<br><strong>License:</strong> No separate license file is included with this script. Check with the project owner before redistribution.</p>
+</section>
+</main>
+<aside class="side"><h2>ON THIS PAGE</h2><div>
+<a href="#start">Start Meridian</a><a href="#navigation">Interface navigation</a><a href="#entries">Events and tasks</a><a href="#search">Search and feeds</a><a href="#notifications">Notifications</a><a href="#storage">Encrypted storage</a><a href="#code">Code snippets</a><a href="#dependencies">Dependencies</a><a href="#history">Revision history</a>
+</div></aside>
+</div>
+<footer class="footer">MERIDIAN 1.6.5 · Teo Espero · Calendar weeks begin Sunday · Built for an Ubuntu desktop terminal</footer>
+</body>
+</html>
